@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media KKA - SDN SUKOREJO LAMONGAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF9EC;
+    --sky:#3FB6E8;
+    --sky-dark:#1E93C4;
+    --coral:#FF7A5C;
+    --sun:#FFC93C;
+    --mint:#4BC98A;
+    --purple:#9B7BD8;
+    --ink:#3A3358;
+    --white:#FFFFFF;
+    --shadow: 0 6px 0 rgba(58,51,88,0.15);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Nunito',sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, #FFF3D6 0%, transparent 40%),
+      radial-gradient(circle at 90% 20%, #DFF6FF 0%, transparent 45%),
+      var(--cream);
+    color:var(--ink);
+    min-height:100vh;
+    padding-bottom:40px;
+  }
+  h1,h2,h3,h4{font-family:'Fredoka',sans-serif; margin:0 0 8px 0;}
+  img{max-width:100%; display:block;}
+  button{font-family:'Fredoka',sans-serif; cursor:pointer; border:none;}
+
+  /* HEADER */
+  .site-header{
+    background: linear-gradient(135deg, var(--sky) 0%, var(--sky-dark) 100%);
+    padding:14px 18px;
+    border-radius:0 0 28px 28px;
+    box-shadow:0 4px 14px rgba(30,147,196,0.35);
+    position:sticky; top:0; z-index:50;
+  }
+  .header-inner{
+    display:flex; align-items:center; gap:14px;
+    max-width:1000px; margin:0 auto;
+  }
+  .header-inner img.logo{
+    width:52px; height:52px; border-radius:14px; object-fit:cover;
+    background:#fff; border:3px solid #fff;
+    box-shadow:0 3px 0 rgba(0,0,0,0.15);
+    flex-shrink:0;
+  }
+  .header-titles{color:#fff;}
+  .header-titles .title-main{
+    font-size:1.15rem; font-weight:700; line-height:1.15;
+  }
+  .header-titles .title-sub{
+    font-size:0.75rem; opacity:0.9; font-weight:600;
+  }
+
+  /* NAV */
+  .nav-wrap{max-width:1000px; margin:14px auto 0; padding:0 14px;}
+  .nav-scroll{
+    display:flex; gap:10px; overflow-x:auto; padding:6px 2px 12px;
+    scrollbar-width:thin;
+  }
+  .nav-chip{
+    flex-shrink:0;
+    background:var(--white);
+    border:3px solid var(--sky);
+    color:var(--sky-dark);
+    padding:9px 16px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:0.82rem;
+    white-space:nowrap;
+    box-shadow: 0 4px 0 rgba(30,147,196,0.25);
+    transition: transform .12s ease;
+  }
+  .nav-chip:active{transform:translateY(3px); box-shadow:none;}
+  .nav-chip.home{border-color:var(--coral); color:var(--coral); box-shadow:0 4px 0 rgba(255,122,92,0.3);}
+  .nav-chip.quiz{border-color:var(--sun); color:#9a6c00; background:#FFF6DE; box-shadow:0 4px 0 rgba(255,201,60,0.4);}
+  .nav-chip.active{background:var(--sky-dark); color:#fff;}
+
+  main{max-width:900px; margin:0 auto; padding:10px 16px 40px;}
+
+  /* HOME GRID */
+  .hero-card{
+    background:linear-gradient(120deg, var(--sun), #FFDF80);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    box-shadow:var(--shadow);
+    margin-bottom:22px;
+    text-align:center;
+  }
+  .hero-card h1{font-size:1.5rem; color:#7a4a00;}
+  .hero-card p{margin:0; color:#7a4a00; font-weight:700; font-size:0.95rem;}
+  .topic-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(150px,1fr));
+    gap:14px;
+  }
+  .topic-card{
+    background:var(--white);
+    border-radius:18px;
+    padding:16px 12px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    border:3px solid transparent;
+    transition:transform .12s ease;
+  }
+  .topic-card:active{transform:translateY(3px); box-shadow:0 3px 0 rgba(58,51,88,0.15);}
+  .topic-card .emoji{font-size:2rem; display:block; margin-bottom:6px;}
+  .topic-card .num{
+    display:inline-block; background:var(--purple); color:#fff;
+    font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:999px;
+    margin-bottom:6px;
+  }
+  .topic-card .ttl{font-size:0.85rem; font-weight:700; color:var(--ink); line-height:1.25;}
+  .quiz-cta{
+    margin-top:22px;
+    background:linear-gradient(120deg, var(--coral), #FF9B85);
+    border-radius:var(--radius);
+    padding:20px;
+    text-align:center;
+    color:#fff;
+    box-shadow:var(--shadow);
+  }
+  .quiz-cta h3{font-size:1.15rem;}
+  .btn-big{
+    background:#fff; color:var(--coral); font-weight:800;
+    padding:12px 28px; border-radius:999px; font-size:1rem;
+    box-shadow:0 4px 0 rgba(0,0,0,0.15); margin-top:8px;
+  }
+  .btn-big:active{transform:translateY(3px); box-shadow:none;}
+
+  /* MATERI PAGE */
+  .materi-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:20px 18px;
+    box-shadow:var(--shadow);
+    margin-bottom:16px;
+  }
+  .materi-head{
+    display:flex; align-items:center; gap:12px; margin-bottom:6px;
+  }
+  .materi-head .emoji-big{font-size:2.4rem;}
+  .materi-head h2{color:var(--sky-dark); font-size:1.3rem;}
+  .section-label{
+    display:inline-block; background:var(--mint); color:#fff;
+    font-size:0.72rem; font-weight:800; padding:4px 12px; border-radius:999px;
+    margin-bottom:10px; letter-spacing:0.3px;
+  }
+  .section-label.b{background:var(--purple);}
+  .section-label.c{background:var(--coral);}
+  .section-label.d{background:var(--sun); color:#7a4a00;}
+  .section-label.e{background:var(--sky);}
+  .materi-card p{line-height:1.6; font-size:0.95rem;}
+  .materi-card ul, .materi-card ol{padding-left:20px; line-height:1.7; font-size:0.95rem;}
+  .ascii-box{
+    background:#F3F6FF; border:2px dashed var(--sky);
+    border-radius:14px; padding:12px 14px; font-family:monospace;
+    font-size:0.85rem; white-space:pre-wrap; margin:10px 0; color:var(--ink);
+    overflow-x:auto;
+  }
+  .contoh-box{
+    background:#FFF6DE; border-radius:14px; padding:12px 14px; margin:8px 0;
+  }
+  .cara-box{
+    background:#E9FBF1; border-radius:14px; padding:12px 14px; margin:8px 0;
+  }
+  .latihan-list li{margin-bottom:6px;}
+  .kunci-box{
+    background:#F1EBFF; border-radius:14px; padding:12px 14px; font-size:0.9rem;
+  }
+  .permainan-box{
+    background:#DFF6FF; border-radius:14px; padding:14px; margin:8px 0;
+  }
+  .nav-buttons{
+    display:flex; justify-content:space-between; gap:10px; margin-top:18px;
+  }
+  .nav-buttons button{
+    flex:1; background:var(--sky); color:#fff; font-weight:700;
+    padding:12px; border-radius:14px; box-shadow:0 4px 0 var(--sky-dark);
+    font-size:0.85rem;
+  }
+  .nav-buttons button:active{transform:translateY(3px); box-shadow:none;}
+  .nav-buttons button.secondary{background:var(--coral); box-shadow:0 4px 0 #c14e35;}
+
+  /* QUIZ */
+  .quiz-progress{
+    display:flex; gap:6px; margin-bottom:14px;
+  }
+  .quiz-progress .dot{
+    flex:1; height:10px; border-radius:999px; background:#E5E0F5;
+  }
+  .quiz-progress .dot.done{background:var(--mint);}
+  .quiz-progress .dot.current{background:var(--sun);}
+  .score-badge{
+    position:fixed; top:96px; right:16px; z-index:40;
+    background:var(--purple); color:#fff; font-weight:800;
+    padding:8px 14px; border-radius:999px; font-size:0.85rem;
+    box-shadow:0 4px 0 rgba(0,0,0,0.15);
+  }
+  .quiz-question{font-size:1.05rem; font-weight:700; margin-bottom:16px; color:var(--ink);}
+  .quiz-options{display:flex; flex-direction:column; gap:12px;}
+  .quiz-opt{
+    background:var(--white); border:3px solid #E5E0F5; border-radius:16px;
+    padding:14px 16px; text-align:left; font-size:0.95rem; font-weight:700;
+    color:var(--ink); box-shadow:0 4px 0 #E5E0F5;
+  }
+  .quiz-opt:active{transform:translateY(2px);}
+  .quiz-opt.correct{
+    background:#DFFAE9; border-color:var(--mint); color:#1d7a4c; box-shadow:0 4px 0 var(--mint);
+    animation:pop .35s ease;
+  }
+  .quiz-opt.wrong{
+    background:#FFE3DD; border-color:var(--coral); color:#a13c25; box-shadow:0 4px 0 var(--coral);
+    animation:shake .4s ease;
+  }
+  .quiz-opt[disabled]{opacity:0.75;}
+  @keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-8px);}
+    40%{transform:translateX(8px);}
+    60%{transform:translateX(-6px);}
+    80%{transform:translateX(6px);}
+  }
+  .feedback-banner{
+    text-align:center; font-weight:800; font-size:1rem; margin-top:14px;
+    padding:10px; border-radius:14px;
+  }
+  .feedback-banner.ok{background:#DFFAE9; color:#1d7a4c;}
+  .feedback-banner.no{background:#FFE3DD; color:#a13c25;}
+  .quiz-result{
+    text-align:center; padding:26px 18px;
+  }
+  .quiz-result .big-emoji{font-size:3.5rem;}
+  .quiz-result h2{font-size:1.4rem; color:var(--sky-dark); margin-top:8px;}
+  .quiz-result .score-num{
+    font-size:2.6rem; font-weight:800; color:var(--coral); margin:10px 0;
+  }
+  .confetti{
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    pointer-events:none; overflow:hidden; z-index:60;
+  }
+  .confetti span{
+    position:absolute; top:-20px; font-size:1.4rem;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(360deg); opacity:0.3;}
+  }
+
+  /* FOOTER */
+  .site-footer{
+    max-width:900px; margin:30px auto 0; padding:18px;
+    display:flex; align-items:center; gap:14px;
+    background:var(--white); border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .site-footer img.dev-photo{
+    width:56px; height:56px; border-radius:50%; object-fit:cover;
+    border:3px solid var(--sky); flex-shrink:0;
+  }
+  .site-footer .dev-text{font-size:0.85rem; color:var(--ink); font-weight:700; line-height:1.4;}
+  .site-footer .dev-text .school{font-weight:400; font-size:0.78rem; color:#7a7591;}
+
+  @media (max-width:480px){
+    .header-titles .title-main{font-size:1rem;}
+    .hero-card h1{font-size:1.2rem;}
+    .score-badge{top:88px; right:10px; font-size:0.75rem; padding:6px 10px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <img class="logo" src="LOGO.jpeg" alt="Logo Sekolah" onerror="this.style.display='none'">
+    <div class="header-titles">
+      <div class="title-main">Media KKA</div>
+      <div class="title-sub">SDN SUKOREJO LAMONGAN 🎒</div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <div class="nav-scroll" id="navScroll"></div>
+</div>
+
+<main id="app"></main>
+
+<footer class="site-footer">
+  <img class="dev-photo" src="ERLIZA.jpeg" alt="Foto Pengembang" onerror="this.style.display='none'">
+  <div class="dev-text">
+    Dikembangkan oleh: ERLIZA RIZKY ZAIN
+    <div class="school">Media Pembelajaran Matematika Kelas 1 Semester 1</div>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA MATERI ================= */
+const topics = [
+{
+  id:"t1", emoji:"🔢", judul:"Mengenal Angka 1–10",
+  tujuan:[
+    "Siswa dapat menyebutkan angka 1 sampai 10.",
+    "Siswa dapat mengenali bentuk angka 1 sampai 10.",
+    "Siswa dapat menghubungkan angka dengan jumlah benda."
+  ],
+  penjelasan:`
+  <p>Halo teman-teman! 👋 Angka itu seperti nama untuk jumlah benda. Ada 10 angka pertama yang harus kita kenal, yaitu 1, 2, 3, 4, 5, 6, 7, 8, 9, dan 10.</p>
+  <p>Setiap angka punya bentuk sendiri, seperti wajah teman kita yang berbeda-beda. Yuk kita kenalan satu per satu! 😊</p>
+  <div class="ascii-box">1 🍎        6 🍎🍎🍎🍎🍎🍎
+2 🍎🍎      7 🍎🍎🍎🍎🍎🍎🍎
+3 🍎🍎🍎    8 🍎🍎🍎🍎🍎🍎🍎🍎
+4 🍎🍎🍎🍎  9 🍎🍎🍎🍎🍎🍎🍎🍎🍎
+5 🍎🍎🍎🍎🍎 10 🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎</div>
+  <p>Coba lihat, semakin besar angkanya, semakin banyak juga apelnya, ya! 🍏 Angka 1 artinya cuma ada satu benda saja. Angka 10 artinya ada sepuluh benda.</p>
+  <p>Kita juga bisa memakai jari tangan kita untuk berhitung. Satu tangan punya 5 jari. Dua tangan punya 10 jari. Coba angkat jari-jarimu sambil menghitung 1 sampai 10! ✋🖐️</p>`,
+  contoh:`<p>Contoh 1: Ada berapa pensil? ✏️✏️✏️ Jawabannya adalah angka <b>3</b>.</p>
+  <p>Contoh 2: Ada berapa bola? ⚽⚽⚽⚽⚽⚽⚽ Jawabannya adalah angka <b>7</b>.</p>`,
+  cara:`<p>Cara menjawabnya mudah, teman-teman:</p>
+  <ol><li>Tunjuk setiap benda satu per satu.</li>
+  <li>Sebutkan angkanya sambil menunjuk: satu, dua, tiga, dan seterusnya.</li>
+  <li>Angka terakhir yang kamu sebut adalah jawabannya.</li></ol>`,
+  latihan:[
+    "Ada berapa buku? 📚📚📚📚",
+    "Ada berapa permen? 🍬🍬",
+    "Ada berapa boneka? 🧸🧸🧸🧸🧸🧸",
+    "Ada berapa mainan mobil? 🚗",
+    "Ada berapa bintang? ⭐⭐⭐⭐⭐⭐⭐⭐",
+    "Tuliskan angka setelah 4.",
+    "Tuliskan angka sebelum 6.",
+    "Ada berapa balon? 🎈🎈🎈🎈🎈🎈🎈🎈🎈",
+    "Sebutkan angka 1 sampai 10 secara urut.",
+    "Ada berapa jeruk? 🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊"
+  ],
+  permainan:`<p>🎮 <b>Permainan "Tepuk Angka"</b>: Guru menyebut angka, siswa bertepuk tangan sebanyak angka tersebut. Contoh: guru bilang "5", siswa tepuk tangan 5 kali sambil menghitung keras-keras.</p>
+  <p>Bisa juga main "Cari Angka" di sekitar kelas, seperti nomor di jam dinding atau kalender. 🕐📅</p>`,
+  ringkasan:`<p>Angka 1 sampai 10 adalah angka dasar yang harus kita kenal. Setiap angka menunjukkan jumlah benda. Kita bisa berlatih dengan menghitung benda di sekitar kita seperti apel, pensil, dan mainan. 🌟</p>`,
+  kunci:["4","2","6","1","8","5","5","9","1,2,3,4,5,6,7,8,9,10","10"]
+},
+{
+  id:"t2", emoji:"🔟", judul:"Mengenal Angka 11–20",
+  tujuan:[
+    "Siswa dapat menyebutkan angka 11 sampai 20.",
+    "Siswa dapat mengenali bentuk angka 11 sampai 20.",
+    "Siswa dapat menghitung benda lebih dari 10."
+  ],
+  penjelasan:`
+  <p>Setelah angka 10, ada angka yang lebih besar lagi, yaitu 11 sampai 20. 🎉 Angka-angka ini adalah "10 lebih" dari angka 1 sampai 9.</p>
+  <p>Contohnya, 11 artinya 10 ditambah 1. 15 artinya 10 ditambah 5. 20 artinya 10 ditambah 10.</p>
+  <div class="ascii-box">10 + 1 = 11    10 + 6 = 16
+10 + 2 = 12    10 + 7 = 17
+10 + 3 = 13    10 + 8 = 18
+10 + 4 = 14    10 + 9 = 19
+10 + 5 = 15    10 + 10 = 20</div>
+  <p>Bayangkan kamu punya satu kotak pensil berisi 10 pensil ✏️, lalu ditambah 4 pensil lagi. Jadi jumlahnya 14 pensil! Mudah, kan? 😊</p>
+  <p>Ayo kita berlatih membaca angka: sebelas, dua belas, tiga belas, empat belas, lima belas, enam belas, tujuh belas, delapan belas, sembilan belas, dua puluh.</p>`,
+  contoh:`<p>Contoh 1: Ada 10 kelereng di kotak, lalu ada 3 kelereng lagi di luar kotak. 🔵🔵🔵 Jumlah semuanya adalah <b>13</b> kelereng.</p>
+  <p>Contoh 2: Ada 10 permen ditambah 7 permen. 🍬 Jumlahnya adalah <b>17</b> permen.</p>`,
+  cara:`<ol><li>Hitung dulu kelompok 10 benda.</li>
+  <li>Lalu hitung sisa benda yang belum masuk kelompok 10.</li>
+  <li>Gabungkan: 10 dan sisa itu menjadi angka baru (11-20).</li></ol>`,
+  latihan:[
+    "10 + 2 = ...",
+    "10 + 5 = ...",
+    "10 + 9 = ...",
+    "Tuliskan angka setelah 14.",
+    "Tuliskan angka sebelum 20.",
+    "Ada 10 apel dan 6 apel lagi. Berapa semuanya?",
+    "Sebutkan angka 11 sampai 20 secara urut.",
+    "10 + 10 = ...",
+    "Angka berapa yang ada di antara 15 dan 17?",
+    "10 + 4 = ..."
+  ],
+  permainan:`<p>🎮 <b>Permainan "Kotak Sepuluh"</b>: Siapkan 20 benda kecil seperti kancing. Kelompokkan 10 benda dalam satu kotak, sisanya di luar kotak. Siswa menghitung total bendanya.</p>`,
+  ringkasan:`<p>Angka 11 sampai 20 adalah gabungan dari 10 ditambah angka 1 sampai 10. Memahami ini membantu kita berhitung benda yang lebih banyak. 🌟</p>`,
+  kunci:["12","15","19","15","19","16","11,12,13,14,15,16,17,18,19,20","20","16","14"]
+},
+{
+  id:"t3", emoji:"🍎", judul:"Membilang Benda",
+  tujuan:[
+    "Siswa dapat menghitung jumlah benda dengan tepat.",
+    "Siswa dapat mencocokkan jumlah benda dengan angka."
+  ],
+  penjelasan:`
+  <p>Membilang artinya menghitung jumlah benda satu per satu. 🧮 Ini penting supaya kita tahu berapa banyak benda yang kita punya.</p>
+  <p>Caranya, kita menunjuk benda sambil menyebut angka: satu, dua, tiga, dan seterusnya, sampai benda habis dihitung.</p>
+  <div class="ascii-box">🍌🍌🍌 = tunjuk-1 tunjuk-2 tunjuk-3 = jumlahnya 3</div>
+  <p>Kita harus hati-hati supaya tidak ada benda yang terhitung dua kali, dan tidak ada yang terlewat. Cara terbaik adalah menggeser benda yang sudah dihitung ke sisi lain. 👉</p>
+  <p>Membilang bisa dilakukan pada benda apa saja: pensil ✏️, buku 📖, bola ⚽, permen 🍬, mainan 🧸, dan masih banyak lagi!</p>`,
+  contoh:`<p>Contoh: Di meja ada 5 pensil ✏️✏️✏️✏️✏️. Kita hitung satu-satu: 1, 2, 3, 4, 5. Jadi jumlahnya <b>5</b> pensil.</p>`,
+  cara:`<ol><li>Susun benda berjajar supaya mudah dihitung.</li>
+  <li>Tunjuk benda pertama, sebut "satu".</li>
+  <li>Lanjutkan sampai benda terakhir.</li>
+  <li>Angka terakhir adalah jumlah totalnya.</li></ol>`,
+  latihan:[
+    "Hitung jumlah bola: ⚽⚽⚽⚽",
+    "Hitung jumlah buku: 📖📖📖📖📖📖",
+    "Hitung jumlah permen: 🍬🍬🍬",
+    "Hitung jumlah boneka: 🧸🧸🧸🧸🧸🧸🧸",
+    "Hitung jumlah apel: 🍎🍎🍎🍎🍎🍎🍎🍎",
+    "Hitung jumlah pensil: ✏️✏️",
+    "Hitung jumlah bintang: ⭐⭐⭐⭐⭐⭐⭐⭐⭐",
+    "Hitung jumlah jeruk: 🍊🍊🍊🍊🍊",
+    "Hitung jumlah balon: 🎈🎈🎈🎈🎈🎈",
+    "Hitung jumlah mobil mainan: 🚗🚗🚗"
+  ],
+  permainan:`<p>🎮 <b>Permainan "Ambil dan Hitung"</b>: Siapkan mangkuk berisi kancing atau biji-bijian. Siswa mengambil segenggam, lalu menghitung jumlahnya bersama teman.</p>`,
+  ringkasan:`<p>Membilang benda adalah keterampilan menghitung jumlah benda satu per satu tanpa terlewat atau terhitung dua kali. Latihan ini membuat kita mahir berhitung. 🌟</p>`,
+  kunci:["4","6","3","7","8","2","9","5","6","3"]
+},
+{
+  id:"t4", emoji:"✍️", judul:"Menulis Angka",
+  tujuan:[
+    "Siswa dapat menulis angka 1 sampai 20 dengan benar.",
+    "Siswa dapat mengenali arah goresan yang tepat saat menulis angka."
+  ],
+  penjelasan:`
+  <p>Menulis angka itu seperti menggambar bentuk khusus untuk setiap angka. ✍️ Kita harus menulis dengan arah dan bentuk yang benar supaya mudah dibaca.</p>
+  <div class="ascii-box">1 : garis lurus dari atas ke bawah
+2 : lengkung di atas, lalu garis miring dan garis datar di bawah
+3 : dua lengkung menghadap kiri
+4 : garis tegak dan garis miring bertemu, lalu garis datar
+5 : garis atas, lengkung bawah
+6 : lengkung besar dengan bulatan di bawah
+7 : garis datar di atas, garis miring turun
+8 : dua lingkaran bertumpuk
+9 : bulatan di atas dengan garis turun
+10 : angka 1 lalu angka 0 (bulatan)</div>
+  <p>Latihan menulis angka bisa dimulai dari menjiplak garis putus-putus, lalu mencoba menulis sendiri di buku kotak-kotak. 📒</p>
+  <p>Ingat, tulisan yang rapi memudahkan teman dan gurumu membaca angka yang kamu tulis! 😊</p>`,
+  contoh:`<p>Contoh: Menulis angka 3 dimulai dari lengkung kecil di atas, lalu lengkung kecil lagi di bawah, menghadap ke arah kiri, seperti huruf E yang dibalik.</p>`,
+  cara:`<ol><li>Perhatikan contoh bentuk angka di buku.</li>
+  <li>Jiplak dulu garis putus-putus dengan pensil.</li>
+  <li>Coba tulis sendiri tanpa jiplakan.</li>
+  <li>Bandingkan dengan contoh, perbaiki jika masih beda.</li></ol>`,
+  latihan:[
+    "Tulis angka 1 sebanyak 3 kali di buku.",
+    "Tulis angka 5 sebanyak 3 kali di buku.",
+    "Tulis angka 8 sebanyak 3 kali di buku.",
+    "Tulis angka 10 sebanyak 2 kali di buku.",
+    "Tulis angka 15 di buku.",
+    "Tulis angka 20 di buku.",
+    "Tulis angka yang menunjukkan jumlah jari satu tangan.",
+    "Tulis angka yang menunjukkan jumlah jari dua tangan.",
+    "Tulis urutan angka 1 sampai 10.",
+    "Tulis urutan angka 11 sampai 20."
+  ],
+  permainan:`<p>🎮 <b>Permainan "Angka di Udara"</b>: Siswa menulis angka besar-besar di udara menggunakan jari telunjuk, sambil menyebutkan angkanya keras-keras.</p>
+  <p>Bisa juga bermain "Angka di Pasir/Tepung" menggunakan nampan berisi tepung untuk menulis angka dengan jari. 🖐️</p>`,
+  ringkasan:`<p>Menulis angka membutuhkan latihan arah goresan yang benar. Semakin sering berlatih, tulisan angka kita akan semakin rapi. 🌟</p>`,
+  kunci:["1,1,1","5,5,5","8,8,8","10,10","15","20","5","10","1,2,3,4,5,6,7,8,9,10","11,12,13,14,15,16,17,18,19,20"]
+},
+{
+  id:"t5", emoji:"📶", judul:"Mengurutkan Bilangan",
+  tujuan:[
+    "Siswa dapat mengurutkan bilangan dari yang terkecil ke terbesar.",
+    "Siswa dapat mengurutkan bilangan dari yang terbesar ke terkecil."
+  ],
+  penjelasan:`
+  <p>Mengurutkan bilangan artinya menyusun angka mulai dari yang paling kecil sampai paling besar, atau sebaliknya. 📶</p>
+  <p>Urutan dari kecil ke besar disebut <b>urutan naik</b>. Contoh: 1, 2, 3, 4, 5.</p>
+  <p>Urutan dari besar ke kecil disebut <b>urutan turun</b>. Contoh: 5, 4, 3, 2, 1.</p>
+  <div class="ascii-box">Urutan naik  : 2 → 4 → 6 → 8 → 10
+Urutan turun : 10 → 8 → 6 → 4 → 2</div>
+  <p>Bayangkan kamu punya beberapa tumpukan buku dengan jumlah berbeda-beda 📚. Untuk mengurutkannya, kita bandingkan jumlah tiap tumpukan lalu susun dari yang paling sedikit ke paling banyak.</p>
+  <p>Trik mudahnya: cari dulu angka paling kecil, letakkan di depan. Lalu cari angka kedua terkecil, dan seterusnya. 😉</p>`,
+  contoh:`<p>Contoh: Urutkan angka 7, 2, 9, 4 dari kecil ke besar. Jawabannya: <b>2, 4, 7, 9</b>.</p>`,
+  cara:`<ol><li>Tulis semua angka yang diberikan.</li>
+  <li>Cari angka paling kecil, tulis pertama.</li>
+  <li>Cari angka kecil berikutnya, tulis kedua.</li>
+  <li>Ulangi sampai semua angka tersusun rapi.</li></ol>`,
+  latihan:[
+    "Urutkan dari kecil ke besar: 5, 1, 3",
+    "Urutkan dari kecil ke besar: 8, 2, 6, 4",
+    "Urutkan dari besar ke kecil: 3, 9, 1",
+    "Urutkan dari besar ke kecil: 10, 5, 7, 2",
+    "Urutkan dari kecil ke besar: 12, 9, 15",
+    "Urutkan dari kecil ke besar: 20, 11, 18",
+    "Urutkan dari besar ke kecil: 6, 14, 8",
+    "Angka apa yang paling kecil: 7, 3, 9?",
+    "Angka apa yang paling besar: 12, 8, 19?",
+    "Urutkan dari kecil ke besar: 4, 4, 2, 6 (boleh sama)"
+  ],
+  permainan:`<p>🎮 <b>Permainan "Baris Angka"</b>: Bagikan kartu angka ke beberapa siswa. Siswa harus berbaris sesuai urutan angka dari kecil ke besar secepat mungkin. Seru dan aktif! 🏃</p>`,
+  ringkasan:`<p>Mengurutkan bilangan membantu kita menyusun angka secara rapi, baik dari kecil ke besar (urutan naik) maupun besar ke kecil (urutan turun). 🌟</p>`,
+  kunci:["1,3,5","2,4,6,8","9,3,1","10,7,5,2","9,12,15","11,18,20","14,8,6","3","19","2,4,4,6"]
+},
+{
+  id:"t6", emoji:"⚖️", judul:"Membandingkan Bilangan (>, <, =)",
+  tujuan:[
+    "Siswa dapat membandingkan dua bilangan.",
+    "Siswa dapat menggunakan simbol lebih besar (>), lebih kecil (<), dan sama dengan (=)."
+  ],
+  penjelasan:`
+  <p>Membandingkan bilangan artinya melihat mana yang lebih besar, lebih kecil, atau sama. ⚖️ Kita punya tiga simbol ajaib:</p>
+  <ul>
+    <li><b>&gt;</b> artinya "lebih besar dari"</li>
+    <li><b>&lt;</b> artinya "lebih kecil dari"</li>
+    <li><b>=</b> artinya "sama dengan"</li>
+  </ul>
+  <p>Cara mudah mengingatnya: bayangkan simbol itu seperti mulut buaya 🐊 yang selalu membuka ke arah angka yang lebih besar, karena buaya suka makan yang banyak!</p>
+  <div class="ascii-box">8 > 3   (8 lebih besar dari 3)
+2 < 9   (2 lebih kecil dari 9)
+5 = 5   (5 sama dengan 5)</div>
+  <p>Contoh benda: jika kamu punya 6 permen 🍬 dan temanmu punya 4 permen, maka permenmu lebih banyak. Ditulis: 6 &gt; 4.</p>`,
+  contoh:`<p>Contoh 1: Bandingkan 7 bola ⚽ dan 3 bola. Karena 7 lebih banyak, ditulis <b>7 &gt; 3</b>.</p>
+  <p>Contoh 2: Bandingkan 5 buku 📖 dan 5 buku. Karena jumlahnya sama, ditulis <b>5 = 5</b>.</p>`,
+  cara:`<ol><li>Hitung jumlah kedua benda atau lihat kedua angka.</li>
+  <li>Bandingkan mana yang lebih banyak atau lebih besar.</li>
+  <li>Pilih simbol yang tepat: &gt;, &lt;, atau =.</li></ol>`,
+  latihan:[
+    "Isi titik-titik: 9 ... 4",
+    "Isi titik-titik: 2 ... 6",
+    "Isi titik-titik: 8 ... 8",
+    "Isi titik-titik: 15 ... 12",
+    "Isi titik-titik: 11 ... 19",
+    "Isi titik-titik: 20 ... 20",
+    "Ana punya 6 apel, Budi punya 9 apel. Siapa lebih banyak?",
+    "Bandingkan 3 pensil dan 7 pensil, mana yang lebih sedikit?",
+    "Isi titik-titik: 14 ... 14",
+    "Isi titik-titik: 17 ... 10"
+  ],
+  permainan:`<p>🎮 <b>Permainan "Buaya Lapar"</b>: Buat dua kelompok benda di meja, siswa memperagakan mulut buaya dengan tangan menghadap kelompok yang lebih banyak. Seru dan gampang diingat! 🐊</p>`,
+  ringkasan:`<p>Simbol &gt;, &lt;, dan = membantu kita membandingkan dua bilangan. Mulut buaya selalu menghadap ke angka yang lebih besar. 🌟</p>`,
+  kunci:[">","<","=",">","<","=","Budi","3 pensil","=",">"]
+},
+{
+  id:"t7", emoji:"➕", judul:"Penjumlahan Sederhana sampai 20",
+  tujuan:[
+    "Siswa dapat menjumlahkan dua bilangan sampai hasil 20.",
+    "Siswa dapat menggunakan benda untuk membantu penjumlahan."
+  ],
+  penjelasan:`
+  <p>Penjumlahan artinya menggabungkan dua kelompok benda menjadi satu kelompok besar. ➕ Simbolnya adalah tanda plus (+).</p>
+  <p>Contoh: jika kamu punya 3 permen 🍬🍬🍬 lalu diberi 2 permen lagi 🍬🍬, berapa jumlah semuanya?</p>
+  <div class="ascii-box">🍬🍬🍬  +  🍬🍬  =  🍬🍬🍬🍬🍬
+   3    +   2   =      5</div>
+  <p>Cara menghitungnya, gabungkan semua benda lalu hitung ulang dari awal, atau gunakan jari tangan untuk membantu. ✋</p>
+  <p>Untuk penjumlahan yang hasilnya lebih dari 10, kita tetap menghitung semua benda sampai habis. Contoh: 9 + 6 = 15.</p>
+  <p>Semakin sering berlatih, kamu akan makin cepat menjumlahkan tanpa perlu menghitung benda satu-satu. 😊</p>`,
+  contoh:`<p>Contoh 1: 4 bola ⚽⚽⚽⚽ + 3 bola ⚽⚽⚽ = <b>7</b> bola.</p>
+  <p>Contoh 2: 8 kelereng + 5 kelereng = <b>13</b> kelereng.</p>`,
+  cara:`<ol><li>Gambar atau bayangkan benda pertama.</li>
+  <li>Gambar atau bayangkan benda kedua di sebelahnya.</li>
+  <li>Hitung semua benda dari awal sampai akhir.</li>
+  <li>Tuliskan hasilnya sebagai jawaban.</li></ol>`,
+  latihan:[
+    "3 + 2 = ...",
+    "5 + 4 = ...",
+    "6 + 6 = ...",
+    "7 + 5 = ...",
+    "9 + 3 = ...",
+    "8 + 8 = ...",
+    "10 + 7 = ...",
+    "12 + 5 = ...",
+    "9 + 9 = ...",
+    "11 + 6 = ..."
+  ],
+  permainan:`<p>🎮 <b>Permainan "Toko Mainan"</b>: Siswa berperan sebagai penjual dan pembeli. Pembeli mengambil beberapa mainan dari dua keranjang berbeda, lalu menjumlahkan totalnya. 🧸🚗</p>`,
+  ringkasan:`<p>Penjumlahan adalah menggabungkan dua kelompok benda menjadi satu jumlah total. Latihan dengan benda nyata membantu kita memahami konsep ini. 🌟</p>`,
+  kunci:["5","9","12","12","12","16","17","17","18","17"]
+},
+{
+  id:"t8", emoji:"➖", judul:"Pengurangan Sederhana sampai 20",
+  tujuan:[
+    "Siswa dapat mengurangkan dua bilangan sampai 20.",
+    "Siswa dapat menggunakan benda untuk membantu pengurangan."
+  ],
+  penjelasan:`
+  <p>Pengurangan artinya mengambil sebagian benda dari kelompoknya, sehingga jumlahnya berkurang. ➖ Simbolnya adalah tanda minus (-).</p>
+  <p>Contoh: kamu punya 8 apel 🍎🍎🍎🍎🍎🍎🍎🍎, lalu 3 apel dimakan. Berapa sisanya?</p>
+  <div class="ascii-box">🍎🍎🍎🍎🍎🍎🍎🍎  -  🍎🍎🍎  =  🍎🍎🍎🍎🍎
+        8         -    3    =      5</div>
+  <p>Cara menghitungnya, coret atau ambil benda sebanyak angka pengurang, lalu hitung sisa benda yang belum diambil.</p>
+  <p>Untuk pengurangan dengan bilangan sampai 20, misalnya 18 - 9, kita bisa membayangkan 18 benda lalu mengambil 9, sisanya dihitung: 9.</p>
+  <p>Latihan pakai jari tangan juga membantu untuk angka kecil, ya! 👆</p>`,
+  contoh:`<p>Contoh 1: 6 balon 🎈🎈🎈🎈🎈🎈 - 2 balon meletus = <b>4</b> balon.</p>
+  <p>Contoh 2: 15 pensil - 6 pensil dipinjam teman = <b>9</b> pensil.</p>`,
+  cara:`<ol><li>Bayangkan semua benda di awal.</li>
+  <li>Coret atau ambil sebanyak angka pengurang.</li>
+  <li>Hitung sisa benda yang tidak dicoret.</li>
+  <li>Itulah hasil pengurangannya.</li></ol>`,
+  latihan:[
+    "5 - 2 = ...",
+    "9 - 4 = ...",
+    "10 - 6 = ...",
+    "12 - 5 = ...",
+    "15 - 7 = ...",
+    "18 - 9 = ...",
+    "20 - 10 = ...",
+    "14 - 8 = ...",
+    "16 - 6 = ...",
+    "19 - 12 = ..."
+  ],
+  permainan:`<p>🎮 <b>Permainan "Makan Permen"</b>: Siswa memegang beberapa permen mainan, lalu "memakan" (menyisihkan) beberapa buah sesuai soal, lalu menghitung sisanya. 🍬</p>`,
+  ringkasan:`<p>Pengurangan adalah mengambil sebagian benda sehingga jumlahnya berkurang. Latihan dengan benda nyata memudahkan kita memahami konsep ini. 🌟</p>`,
+  kunci:["3","5","4","7","8","9","10","6","10","7"]
+},
+{
+  id:"t9", emoji:"🔺", judul:"Mengenal Bentuk Bangun Datar",
+  tujuan:[
+    "Siswa dapat mengenali bentuk lingkaran, persegi, persegi panjang, dan segitiga.",
+    "Siswa dapat menemukan bentuk bangun datar pada benda sehari-hari."
+  ],
+  penjelasan:`
+  <p>Di sekitar kita ada banyak bentuk unik yang disebut bangun datar. 🔺🔵⬜ Ada empat bentuk yang akan kita kenal:</p>
+  <div class="ascii-box">LINGKARAN        PERSEGI         PERSEGI PANJANG    SEGITIGA
+    ___            ______            __________          /\\
+  /     \\         |      |          |          |        /  \\
+ |       |        |      |          |__________|       /____\\
+  \\ ___ /         |______|
+  (bulat)        (4 sisi sama)     (2 sisi panjang,     (3 sisi,
+                                     2 sisi pendek)       3 sudut)</div>
+  <p><b>Lingkaran</b> ⚪ bentuknya bulat, seperti bola atau roda. Tidak punya sudut sama sekali.</p>
+  <p><b>Persegi</b> ⬜ punya 4 sisi yang sama panjang dan 4 sudut, seperti buku kotak atau papan catur.</p>
+  <p><b>Persegi panjang</b> ▭ punya 4 sisi, tapi 2 sisi panjang dan 2 sisi pendek, seperti buku tulis atau pintu.</p>
+  <p><b>Segitiga</b> 🔺 punya 3 sisi dan 3 sudut, seperti topi ulang tahun atau potongan pizza.</p>
+  <p>Yuk cari bentuk-bentuk ini di sekitar kelasmu! Jam dinding berbentuk lingkaran ⏰, buku berbentuk persegi panjang 📖, dan penggaris segitiga 📐.</p>`,
+  contoh:`<p>Contoh: Roda sepeda 🚲 berbentuk <b>lingkaran</b>. Papan tulis berbentuk <b>persegi panjang</b>. Rambu peringatan berbentuk <b>segitiga</b>.</p>`,
+  cara:`<ol><li>Perhatikan jumlah sisi benda.</li>
+  <li>Perhatikan jumlah sudutnya.</li>
+  <li>Cocokkan dengan ciri-ciri bangun datar yang sudah dipelajari.</li></ol>`,
+  latihan:[
+    "Bentuk apakah bola? ⚽",
+    "Bentuk apakah buku tulis? 📓",
+    "Bentuk apakah papan catur?",
+    "Bentuk apakah topi ulang tahun? 🎉",
+    "Sebutkan 4 nama bangun datar yang sudah dipelajari.",
+    "Berapa sisi segitiga?",
+    "Berapa sisi persegi?",
+    "Bentuk apakah jam dinding? ⏰",
+    "Bentuk apakah pintu rumah?",
+    "Bentuk apakah rambu lalu lintas segitiga? 🚸"
+  ],
+  permainan:`<p>🎮 <b>Permainan "Berburu Bentuk"</b>: Siswa berkeliling kelas mencari benda-benda dengan bentuk lingkaran, persegi, persegi panjang, dan segitiga, lalu menyebutkannya ke teman. 🔍</p>`,
+  ringkasan:`<p>Ada empat bangun datar yang kita kenal: lingkaran, persegi, persegi panjang, dan segitiga. Bentuk-bentuk ini bisa kita temukan pada benda di sekitar kita. 🌟</p>`,
+  kunci:["Lingkaran","Persegi panjang","Persegi","Segitiga","Lingkaran, persegi, persegi panjang, segitiga","3","4","Lingkaran","Persegi panjang","Segitiga"]
+},
+{
+  id:"t10", emoji:"🔁", judul:"Mengenal Pola Sederhana",
+  tujuan:[
+    "Siswa dapat mengenali pola bentuk, warna, atau angka yang berulang.",
+    "Siswa dapat melanjutkan pola sederhana."
+  ],
+  penjelasan:`
+  <p>Pola adalah susunan yang berulang secara teratur. 🔁 Pola bisa berupa warna, bentuk, atau angka.</p>
+  <div class="ascii-box">Pola warna : 🔴🔵🔴🔵🔴🔵 ...
+Pola bentuk: ⭐⭐🔺⭐⭐🔺 ...
+Pola angka : 2, 4, 2, 4, 2, 4 ...</div>
+  <p>Untuk menemukan pola, kita perhatikan apa yang berulang. Pada pola merah-biru-merah-biru, kita tahu bahwa setelah merah pasti biru, dan setelah biru pasti merah lagi.</p>
+  <p>Contoh benda: jika kamu menyusun mainan 🚗🧸🚗🧸🚗, pola berikutnya pasti 🧸.</p>
+  <p>Pola membantu kita berpikir logis dan menebak apa yang akan terjadi selanjutnya. Ini adalah dasar penting dalam berpikir komputasional! 💡</p>`,
+  contoh:`<p>Contoh: 🍎🍊🍎🍊🍎... Buah selanjutnya adalah <b>🍊 (jeruk)</b>, karena polanya berselang-seling apel dan jeruk.</p>`,
+  cara:`<ol><li>Perhatikan urutan yang diberikan.</li>
+  <li>Cari bagian yang berulang.</li>
+  <li>Tentukan apa yang seharusnya muncul berikutnya sesuai pola.</li></ol>`,
+  latihan:[
+    "Lanjutkan pola: 🔵🔴🔵🔴🔵...",
+    "Lanjutkan pola: ⭐🔺⭐🔺⭐...",
+    "Lanjutkan pola: 1,2,1,2,1,...",
+    "Lanjutkan pola: 🍎🍎🍊🍎🍎🍊...",
+    "Lanjutkan pola: 3,6,3,6,3,...",
+    "Lanjutkan pola: 🚗🚗🧸🚗🚗🧸...",
+    "Lanjutkan pola: A,B,A,B,A,...",
+    "Lanjutkan pola: 5,10,5,10,5,...",
+    "Lanjutkan pola: 🎈🎉🎈🎉🎈...",
+    "Lanjutkan pola: besar,kecil,besar,kecil,besar,..."
+  ],
+  permainan:`<p>🎮 <b>Permainan "Sambung Pola"</b>: Siswa berbaris dengan aksesoris berbeda (topi, tanpa topi) membentuk pola, lalu teman lain menebak siapa yang seharusnya berdiri berikutnya. 🎩</p>`,
+  ringkasan:`<p>Pola adalah susunan yang berulang secara teratur. Mengenali pola melatih kita berpikir logis dan menebak kelanjutan suatu susunan. 🌟</p>`,
+  kunci:["🔴","🔺","2","🍊","6","🧸","B","10","🎉","kecil"]
+},
+{
+  id:"t11", emoji:"📏", judul:"Mengenal Ukuran",
+  tujuan:[
+    "Siswa dapat membedakan benda panjang-pendek, besar-kecil, dan tinggi-rendah.",
+    "Siswa dapat membandingkan ukuran dua benda."
+  ],
+  penjelasan:`
+  <p>Setiap benda punya ukuran yang berbeda-beda. 📏 Ada tiga jenis perbandingan ukuran yang akan kita pelajari:</p>
+  <p>1️⃣ <b>Panjang - Pendek</b>: pensil panjang ✏️➖➖➖ dan pensil pendek ✏️➖ Bandingkan mana yang lebih panjang.</p>
+  <p>2️⃣ <b>Besar - Kecil</b>: bola besar ⚽ dan bola kecil 🏓 (bola pingpong). Bandingkan mana yang lebih besar.</p>
+  <p>3️⃣ <b>Tinggi - Rendah</b>: pohon tinggi 🌳 dan tanaman rendah 🌱. Bandingkan mana yang lebih tinggi.</p>
+  <div class="ascii-box">Panjang: |=========|   Pendek: |===|
+Besar  : ( besar )     Kecil : (kcl)
+Tinggi : |             Rendah: _
+         |
+         |</div>
+  <p>Cara membandingkan ukuran, kita bisa meletakkan dua benda berdampingan lalu melihat mana yang lebih panjang, lebih besar, atau lebih tinggi.</p>
+  <p>Contoh nyata: buku tebal 📚 lebih besar dari buku tipis. Gedung sekolah lebih tinggi dari meja belajar.</p>`,
+  contoh:`<p>Contoh 1: Pensil A panjangnya 10 cm, pensil B panjangnya 15 cm. Pensil <b>B lebih panjang</b>.</p>
+  <p>Contoh 2: Bola basket lebih <b>besar</b> daripada bola tenis. Pohon kelapa lebih <b>tinggi</b> daripada rumput.</p>`,
+  cara:`<ol><li>Letakkan dua benda berdampingan.</li>
+  <li>Perhatikan mana yang lebih panjang/besar/tinggi.</li>
+  <li>Sebutkan hasil perbandingannya.</li></ol>`,
+  latihan:[
+    "Mana yang lebih panjang, ular atau cacing?",
+    "Mana yang lebih besar, gajah atau semut?",
+    "Mana yang lebih tinggi, gedung atau rumah kecil?",
+    "Mana yang lebih pendek, pensil baru atau pensil sisa?",
+    "Mana yang lebih kecil, bola pingpong atau bola sepak?",
+    "Mana yang lebih rendah, meja atau lemari?",
+    "Sebutkan benda di rumahmu yang panjang.",
+    "Sebutkan benda di rumahmu yang besar.",
+    "Sebutkan benda di sekolahmu yang tinggi.",
+    "Bandingkan tinggi badanmu dengan tinggi gurumu, siapa lebih tinggi?"
+  ],
+  permainan:`<p>🎮 <b>Permainan "Berbaris Ukuran"</b>: Siswa membawa benda dari rumah, lalu berbaris dari yang paling pendek ke paling panjang, atau paling kecil ke paling besar. 📏</p>`,
+  ringkasan:`<p>Ukuran benda bisa dibandingkan dengan tiga cara: panjang-pendek, besar-kecil, dan tinggi-rendah. Kita bisa mengamatinya langsung dari benda di sekitar kita. 🌟</p>`,
+  kunci:["Ular","Gajah","Gedung","Pensil sisa","Bola pingpong","Meja","Sesuai jawaban siswa","Sesuai jawaban siswa","Sesuai jawaban siswa","Guru"]
+},
+{
+  id:"t12", emoji:"🕐", judul:"Mengenal Waktu",
+  tujuan:[
+    "Siswa dapat mengenali waktu pagi, siang, sore, dan malam.",
+    "Siswa dapat menyebutkan kegiatan sesuai waktunya."
+  ],
+  penjelasan:`
+  <p>Dalam satu hari, ada empat waktu yang bisa kita kenali dari keadaan matahari dan langit. 🕐</p>
+  <p>🌅 <b>Pagi</b>: matahari baru terbit, langit terang, biasanya kita sarapan dan berangkat sekolah.</p>
+  <p>☀️ <b>Siang</b>: matahari tinggi di atas kepala, udara terasa panas, biasanya kita makan siang dan istirahat.</p>
+  <p>🌇 <b>Sore</b>: matahari mulai turun, langit berwarna oranye, biasanya kita bermain atau pulang sekolah.</p>
+  <p>🌙 <b>Malam</b>: langit gelap, bintang dan bulan muncul, biasanya kita tidur.</p>
+  <div class="ascii-box">🌅 PAGI    →   ☀️ SIANG   →   🌇 SORE    →   🌙 MALAM
+(06.00)        (12.00)        (16.00)        (19.00)</div>
+  <p>Kita bisa menebak waktu dari kegiatan yang dilakukan. Kalau ada yang sarapan, berarti itu waktu pagi. Kalau ada yang tidur, berarti itu waktu malam. 😴</p>`,
+  contoh:`<p>Contoh: Andi berangkat sekolah pukul 06.30. Itu adalah waktu <b>pagi</b>. Rani makan malam bersama keluarga. Itu adalah waktu <b>malam</b>.</p>`,
+  cara:`<ol><li>Perhatikan keadaan langit atau matahari.</li>
+  <li>Perhatikan kegiatan yang biasa dilakukan saat itu.</li>
+  <li>Tentukan apakah itu pagi, siang, sore, atau malam.</li></ol>`,
+  latihan:[
+    "Waktu apa saat kita sarapan?",
+    "Waktu apa saat matahari tinggi dan panas?",
+    "Waktu apa saat langit berwarna oranye?",
+    "Waktu apa saat bintang muncul di langit?",
+    "Waktu apa saat kita berangkat sekolah?",
+    "Waktu apa saat kita tidur malam?",
+    "Waktu apa saat kita makan siang?",
+    "Waktu apa saat kita bermain sore hari?",
+    "Sebutkan urutan waktu dari pagi sampai malam.",
+    "Waktu apa saat kita mengucap salam 'selamat pagi'?"
+  ],
+  permainan:`<p>🎮 <b>Permainan "Tebak Gambar Waktu"</b>: Guru menunjukkan gambar kegiatan (sarapan, tidur, bermain sore), siswa menebak waktu yang tepat sambil mengangkat kartu jawaban. 🖼️</p>`,
+  ringkasan:`<p>Satu hari terbagi menjadi empat waktu: pagi, siang, sore, dan malam. Kita bisa mengenalinya dari keadaan langit dan kegiatan sehari-hari. 🌟</p>`,
+  kunci:["Pagi","Siang","Sore","Malam","Pagi","Malam","Siang","Sore","Pagi, siang, sore, malam","Pagi"]
+},
+{
+  id:"t13", emoji:"💰", judul:"Mengenal Mata Uang Rupiah Sederhana",
+  tujuan:[
+    "Siswa dapat mengenali nilai uang koin dan kertas Rupiah sederhana.",
+    "Siswa dapat menghitung nilai uang dalam jumlah kecil."
+  ],
+  penjelasan:`
+  <p>Uang adalah alat yang kita gunakan untuk membeli sesuatu. 💰 Di Indonesia, kita menggunakan mata uang Rupiah.</p>
+  <p>Ada uang koin dan uang kertas. Untuk kelas 1, kita kenalan dulu dengan uang nilai kecil:</p>
+  <div class="ascii-box">🪙 Rp500      🪙 Rp1.000
+🪙 Rp2.000    💵 Rp2.000 (kertas)
+💵 Rp5.000    💵 Rp10.000</div>
+  <p>Semakin banyak angka nolnya, semakin besar nilai uangnya. Rp1.000 lebih besar dari Rp500. Rp10.000 lebih besar dari Rp5.000.</p>
+  <p>Uang dipakai untuk membeli barang di toko atau kantin, seperti membeli permen 🍬 seharga Rp1.000, atau buku 📖 seharga Rp5.000.</p>
+  <p>Kita harus pintar menghitung uang supaya tidak salah saat membayar atau menerima kembalian. 😊</p>`,
+  contoh:`<p>Contoh: Kamu punya uang Rp1.000 dan Rp500. Jika digabung, jumlah uangmu adalah <b>Rp1.500</b>.</p>
+  <p>Contoh 2: Permen harganya Rp1.000. Kamu membayar dengan uang Rp2.000. Kembaliannya adalah <b>Rp1.000</b>.</p>`,
+  cara:`<ol><li>Lihat nilai yang tertulis pada uang.</li>
+  <li>Jumlahkan jika ada lebih dari satu uang.</li>
+  <li>Untuk kembalian, kurangi harga barang dari uang yang dibayarkan.</li></ol>`,
+  latihan:[
+    "Rp500 + Rp500 = ...",
+    "Rp1.000 + Rp1.000 = ...",
+    "Rp2.000 + Rp1.000 = ...",
+    "Mana yang lebih besar, Rp5.000 atau Rp2.000?",
+    "Mana yang lebih kecil, Rp500 atau Rp1.000?",
+    "Kamu membeli permen Rp1.000, bayar Rp2.000. Kembaliannya?",
+    "Kamu membeli pensil Rp2.000, bayar Rp5.000. Kembaliannya?",
+    "Rp1.000 + Rp500 = ...",
+    "Sebutkan 3 contoh uang koin yang kamu kenal.",
+    "Sebutkan 2 contoh uang kertas yang kamu kenal."
+  ],
+  permainan:`<p>🎮 <b>Permainan "Pasar-Pasaran"</b>: Siswa bermain jual-beli menggunakan uang mainan. Ada yang jadi penjual, ada yang jadi pembeli, lalu menghitung uang dan kembalian bersama-sama. 🛒</p>`,
+  ringkasan:`<p>Uang Rupiah punya berbagai nilai, mulai dari yang kecil sampai besar. Kita perlu belajar menghitung uang supaya pintar berbelanja. 🌟</p>`,
+  kunci:["Rp1.000","Rp2.000","Rp3.000","Rp5.000","Rp500","Rp1.000","Rp3.000","Rp1.500","Rp500, Rp1.000, Rp2.000","Rp5.000, Rp10.000"]
+},
+{
+  id:"t14", emoji:"📐", judul:"Pengukuran Sederhana Menggunakan Benda di Sekitar",
+  tujuan:[
+    "Siswa dapat mengukur panjang benda menggunakan benda tidak baku.",
+    "Siswa dapat membandingkan hasil pengukuran."
+  ],
+  penjelasan:`
+  <p>Sebelum mengenal penggaris, kita bisa mengukur panjang benda menggunakan benda-benda di sekitar kita, seperti pensil, jengkal tangan, atau langkah kaki. 📐</p>
+  <p>Ini disebut <b>pengukuran tidak baku</b>, karena alat ukurnya bukan alat ukur resmi seperti penggaris atau meteran.</p>
+  <div class="ascii-box">Meja  : [====pensil====][====pensil====][==pensil==]
+        Panjang meja = 3 pensil
+
+Buku  : [==jengkal==][==jengkal==]
+        Panjang buku = 2 jengkal tangan</div>
+  <p>Cara mengukurnya, kita meletakkan benda ukur (misalnya pensil) berulang kali dari ujung ke ujung benda yang diukur, lalu menghitung berapa kali benda ukur itu muat.</p>
+  <p>Contoh: Panjang meja belajar sama dengan 5 pensil ✏️✏️✏️✏️✏️. Panjang buku sama dengan 2 jengkal tangan.</p>
+  <p>Semakin panjang bendanya, semakin banyak pensil atau jengkal yang dibutuhkan untuk mengukurnya. 😊</p>`,
+  contoh:`<p>Contoh: Panjang meja diukur dengan pensil, hasilnya 6 pensil. Panjang bangku diukur dengan pensil yang sama, hasilnya 4 pensil. Maka <b>meja lebih panjang</b> daripada bangku.</p>`,
+  cara:`<ol><li>Pilih benda ukur, misalnya pensil atau jengkal tangan.</li>
+  <li>Letakkan berulang dari ujung ke ujung benda yang diukur.</li>
+  <li>Hitung berapa kali benda ukur itu muat.</li>
+  <li>Itulah hasil pengukurannya.</li></ol>`,
+  latihan:[
+    "Ukur panjang mejamu dengan pensil, berapa hasilnya?",
+    "Ukur panjang bukumu dengan jengkal tangan, berapa hasilnya?",
+    "Jika meja = 6 pensil dan kursi = 4 pensil, mana yang lebih panjang?",
+    "Jika papan tulis = 10 jengkal dan pintu = 15 jengkal, mana yang lebih panjang?",
+    "Sebutkan 2 benda yang bisa dipakai untuk mengukur panjang selain penggaris.",
+    "Ukur panjang pensilmu dengan jari, berapa jari?",
+    "Jika hasil ukur meja = 5 pensil, dan meja lain = 5 pensil, apakah sama panjang?",
+    "Ukur lebar bukumu dengan jengkal, berapa hasilnya?",
+    "Mana yang lebih pendek, benda yang butuh 3 pensil atau 7 pensil untuk diukur?",
+    "Ukur tinggi kursimu dengan telapak tangan, berapa hasilnya?"
+  ],
+  permainan:`<p>🎮 <b>Permainan "Ukur Yuk!"</b>: Siswa berkeliling kelas mengukur panjang benda-benda (meja, papan tulis, pintu) menggunakan pensil atau langkah kaki, lalu membandingkan hasilnya dengan teman. 🚶</p>`,
+  ringkasan:`<p>Pengukuran sederhana bisa dilakukan dengan benda di sekitar kita seperti pensil atau jengkal tangan. Semakin panjang benda, semakin banyak satuan ukur yang dibutuhkan. 🌟</p>`,
+  kunci:["Sesuai jawaban siswa","Sesuai jawaban siswa","Meja","Pintu","Jengkal tangan, langkah kaki","Sesuai jawaban siswa","Sama panjang","Sesuai jawaban siswa","Benda yang butuh 3 pensil","Sesuai jawaban siswa"]
+}
+];
+
+/* ================= DATA KUIS ================= */
+const quizQuestions = [
+  {
+    q:"Ada berapa jumlah apel berikut? 🍎🍎🍎🍎🍎",
+    opts:["3","4","5","6"],
+    correct:2
+  },
+  {
+    q:"Angka 15 sama dengan 10 + ...?",
+    opts:["3","4","5","6"],
+    correct:2
+  },
+  {
+    q:"Simbol manakah yang berarti 'lebih besar dari'?",
+    opts:["<","=",">","+"],
+    correct:2
+  },
+  {
+    q:"Berapakah hasil dari 8 + 6?",
+    opts:["12","13","14","15"],
+    correct:2
+  },
+  {
+    q:"Bangun datar yang berbentuk bulat tanpa sudut disebut...",
+    opts:["Segitiga","Persegi","Lingkaran","Persegi panjang"],
+    correct:2
+  }
+];
+
+/* ================= STATE ================= */
+let currentPage = "home";
+let quizState = { index:0, score:0, answered:false };
+
+/* ================= RENDER NAVIGASI ================= */
+function renderNav(){
+  const nav = document.getElementById("navScroll");
+  let html = `<button class="nav-chip home ${currentPage==='home'?'active':''}" onclick="goHome()">🏠 Beranda</button>`;
+  topics.forEach((t,i)=>{
+    html += `<button class="nav-chip ${currentPage===t.id?'active':''}" onclick="goTopic('${t.id}')">${t.emoji} ${i+1}. ${t.judul}</button>`;
+  });
+  html += `<button class="nav-chip quiz ${currentPage==='quiz'?'active':''}" onclick="goQuiz()">🏆 Tantangan Kuis</button>`;
+  nav.innerHTML = html;
+}
+
+/* ================= HALAMAN BERANDA ================= */
+function renderHome(){
+  currentPage = "home";
+  renderNav();
+  const app = document.getElementById("app");
+  let cards = topics.map((t,i)=>`
+    <div class="topic-card" onclick="goTopic('${t.id}')">
+      <span class="emoji">${t.emoji}</span>
+      <span class="num">Materi ${i+1}</span>
+      <div class="ttl">${t.judul}</div>
+    </div>
+  `).join("");
+  app.innerHTML = `
+    <div class="hero-card">
+      <h1>👋 Selamat Datang, Adik-Adik!</h1>
+      <p>Ayo belajar Matematika Kelas 1 dengan seru dan menyenangkan! 🎈🔢📏</p>
+    </div>
+    <div class="topic-grid">${cards}</div>
+    <div class="quiz-cta">
+      <h3>🏆 Siap Uji Kemampuanmu?</h3>
+      <p>Coba Tantangan Kuis dan kumpulkan skor tertinggi!</p>
+      <button class="btn-big" onclick="goQuiz()">Mulai Kuis 🚀</button>
+    </div>
+  `;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ================= HALAMAN MATERI ================= */
+function renderTopic(id){
+  currentPage = id;
+  renderNav();
+  const idx = topics.findIndex(t=>t.id===id);
+  const t = topics[idx];
+  const app = document.getElementById("app");
+
+  const tujuanHtml = t.tujuan.map(x=>`<li>${x}</li>`).join("");
+  const latihanHtml = t.latihan.map((x,i)=>`<li>${i+1}. ${x}</li>`).join("");
+  const kunciHtml = t.kunci.map((x,i)=>`<b>${i+1}.</b> ${x}`).join(" &nbsp;|&nbsp; ");
+
+  app.innerHTML = `
+    <div class="materi-card">
+      <div class="materi-head">
+        <span class="emoji-big">${t.emoji}</span>
+        <h2>Materi ${idx+1}: ${t.judul}</h2>
+      </div>
+      <span class="section-label">🎯 Tujuan Pembelajaran</span>
+      <ul>${tujuanHtml}</ul>
+    </div>
+
+    <div class="materi-card">
+      <span class="section-label b">📘 Penjelasan Konsep</span>
+      ${t.penjelasan}
+    </div>
+
+    <div class="materi-card">
+      <span class="section-label c">📝 Contoh Soal</span>
+      <div class="contoh-box">${t.contoh}</div>
+      <span class="section-label c" style="margin-top:10px;">✅ Cara Penyelesaian</span>
+      <div class="cara-box">${t.cara}</div>
+    </div>
+
+    <div class="materi-card">
+      <span class="section-label d">✏️ Latihan Mandiri</span>
+      <ol class="latihan-list">${latihanHtml}</ol>
+    </div>
+
+    <div class="materi-card">
+      <span class="section-label e">🎲 Permainan / Aktivitas Belajar</span>
+      <div class="permainan-box">${t.permainan}</div>
+    </div>
+
+    <div class="materi-card">
+      <span class="section-label">📌 Ringkasan Materi</span>
+      ${t.ringkasan}
+    </div>
+
+    <div class="materi-card">
+      <span class="section-label b">🔑 Kunci Jawaban</span>
+      <div class="kunci-box">${kunciHtml}</div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="secondary" onclick="goHome()">⬅ Beranda</button>
+      ${idx>0 ? `<button onclick="goTopic('${topics[idx-1].id}')">⬅ Sebelumnya</button>`:""}
+      ${idx<topics.length-1 ? `<button onclick="goTopic('${topics[idx+1].id}')">Selanjutnya ➡</button>`:`<button onclick="goQuiz()">Ke Kuis 🏆</button>`}
+    </div>
+  `;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ================= HALAMAN KUIS ================= */
+function goQuiz(){
+  currentPage = "quiz";
+  quizState = { index:0, score:0, answered:false };
+  renderNav();
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+  const app = document.getElementById("app");
+  const q = quizQuestions[quizState.index];
+  let dots = "";
+  quizQuestions.forEach((_,i)=>{
+    let cls = "dot";
+    if(i < quizState.index) cls += " done";
+    else if(i === quizState.index) cls += " current";
+    dots += `<div class="${cls}"></div>`;
+  });
+
+  let optsHtml = q.opts.map((opt,i)=>`
+    <button class="quiz-opt" id="opt-${i}" onclick="answerQuiz(${i})">${opt}</button>
+  `).join("");
+
+  app.innerHTML = `
+    <div class="score-badge">⭐ Skor: ${quizState.score}</div>
+    <div class="materi-card">
+      <div class="quiz-progress">${dots}</div>
+      <div style="font-weight:800; color:var(--sky-dark); margin-bottom:6px;">Soal ${quizState.index+1} dari ${quizQuestions.length}</div>
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-options">${optsHtml}</div>
+      <div id="feedbackArea"></div>
+    </div>
+  `;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function answerQuiz(i){
+  if(quizState.answered) return;
+  quizState.answered = true;
+  const q = quizQuestions[quizState.index];
+  const isCorrect = (i === q.correct);
+  const buttons = document.querySelectorAll(".quiz-opt");
+  buttons.forEach(b=>b.setAttribute("disabled","true"));
+
+  buttons[q.correct].classList.add("correct");
+  if(!isCorrect){
+    buttons[i].classList.add("wrong");
+  } else {
+    quizState.score += 20;
+    launchConfetti();
+  }
+
+  const fb = document.getElementById("feedbackArea");
+  fb.innerHTML = isCorrect
+    ? `<div class="feedback-banner ok">🎉 Benar sekali! Kamu hebat!</div>`
+    : `<div class="feedback-banner no">😊 Belum tepat, jawaban benar sudah ditandai hijau ya!</div>`;
+
+  document.querySelector(".score-badge").textContent = "⭐ Skor: " + quizState.score;
+
+  setTimeout(()=>{
+    if(quizState.index < quizQuestions.length - 1){
+      quizState.index++;
+      quizState.answered = false;
+      renderQuizQuestion();
+    } else {
+      renderQuizResult();
+    }
+  }, 1400);
+}
+
+function renderQuizResult(){
+  const app = document.getElementById("app");
+  const total = quizQuestions.length * 20;
+  let emoji = "🙂", pesan = "Terus semangat belajar, ya!";
+  if(quizState.score === total){ emoji="🏆"; pesan="Luar biasa! Nilai sempurna!"; launchConfetti(30); }
+  else if(quizState.score >= total*0.6){ emoji="🎉"; pesan="Hebat! Kamu sudah paham banyak materi!"; }
+  else { emoji="💪"; pesan="Yuk belajar lagi supaya makin jago!"; }
+
+  app.innerHTML = `
+    <div class="materi-card quiz-result">
+      <div class="big-emoji">${emoji}</div>
+      <h2>Kuis Selesai!</h2>
+      <div class="score-num">${quizState.score} / ${total}</div>
+      <p style="font-weight:700;">${pesan}</p>
+      <button class="btn-big" style="background:var(--sky-dark); color:#fff; margin-right:8px;" onclick="goQuiz()">🔄 Main Lagi</button>
+      <button class="btn-big" onclick="goHome()">🏠 Ke Beranda</button>
+    </div>
+  `;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function launchConfetti(count=16){
+  const wrap = document.createElement("div");
+  wrap.className = "confetti";
+  const emojis = ["🎉","⭐","🎈","✨","🏆","🍭"];
+  for(let i=0;i<count;i++){
+    const span = document.createElement("span");
+    span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    span.style.left = Math.random()*100 + "vw";
+    span.style.animationDuration = (1.2 + Math.random()*1.2) + "s";
+    span.style.fontSize = (1 + Math.random()*1.2) + "rem";
+    wrap.appendChild(span);
+  }
+  document.body.appendChild(wrap);
+  setTimeout(()=>wrap.remove(), 2600);
+}
+
+/* ================= NAVIGASI GLOBAL ================= */
+function goHome(){ renderHome(); }
+function goTopic(id){ renderTopic(id); }
+
+/* ================= INIT ================= */
+renderHome();
+</script>
+</body>
+</html>
